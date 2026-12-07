@@ -2,7 +2,7 @@
 #include "base/FixedBuffer.h"
 #include "base/LogFile.h"
 #include "base/Thread.h"
-#include "base/noncopyable.h"
+#include "noncopyable.h"
 #include <atomic>
 #include <condition_variable>
 #include <filesystem>

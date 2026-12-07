@@ -49,6 +49,7 @@ public:
 
 private:
   void setDefaultName();
+
   bool started_{false};
   bool joined_{false};
   std::unique_ptr<std::thread> thread_;

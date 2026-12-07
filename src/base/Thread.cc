@@ -10,8 +10,8 @@ namespace ysnet::base {
 std::atomic<int32_t> Thread::numCreated_{0};
 
 Thread::Thread(ThreadFunc func, const std::string &name)
-    : func_(std::move(func)), name_(name), started_(false), joined_(false),
-      tid_(0) {
+    : started_(false), joined_(false), thread_(nullptr), func_(std::move(func)),
+      name_(name), tid_(0) {
   setDefaultName();
 }
 

@@ -16,6 +16,10 @@ public:
 
   static constexpr int64_t kMicroSecondsPerSecond = 1000 * 1000;
 
+  /**
+   * @brief Construct a new Timestamp object
+   *
+   */
   Timestamp() : timePoint_(TimePoint{}) {}
   explicit Timestamp(TimePoint tp) : timePoint_(tp) {}
   explicit Timestamp(int64_t microSecondsSinceEpoch)
@@ -41,6 +45,7 @@ public:
   // 按照 strftime 格式进行自定义格式化输出（如 "%Y%m%d-%H%M%S"）
   [[nodiscard]] std::string
   toFormattedString(const char *fmt = "%Y-%m-%d %H:%M:%S") const;
+
   [[nodiscard]] int64_t microSecondsSinceEpoch() const {
     return timePoint_.time_since_epoch().count();
   }
